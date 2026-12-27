@@ -1,106 +1,10 @@
 {
-<<<<<<< HEAD
-	"root": false,
-	"$schema": "node_modules/@biomejs/biome/configuration_schema.json",
-	"assist": {
-		"actions": {
-			"source": {
-				"organizeImports": "on"
-			}
-		}
-	},
-	"vcs": {
-		"enabled": true,
-		"clientKind": "git",
-		"useIgnoreFile": true
-	},
-	"formatter": {
-		"enabled": true
-	},
-	"files": {
-		"includes": [
-			"**",
-			"!**/pnpm-lock.yaml",
-			"!**/bin/generate",
-			"!**/test/resorts/example",
-			"!**/test/replay"
-		]
-	},
-	"javascript": {
-		"formatter": {
-			"arrowParentheses": "asNeeded",
-			"indentStyle": "space",
-			"quoteStyle": "single",
-			"trailingCommas": "none",
-			"lineWidth": 120
-		}
-	},
-	"json": {
-		"formatter": {
-			"enabled": true,
-			"expand": "always",
-			"indentStyle": "space"
-		}
-	},
-	"linter": {
-		"enabled": true,
-		"rules": {
-			"recommended": true,
-			"correctness": {
-				"noUnusedVariables": "error",
-				"noUndeclaredVariables": "error",
-				"noUnusedFunctionParameters": "error"
-			},
-			"complexity": {
-				"noForEach": "off",
-				"useLiteralKeys": "off"
-			},
-			"style": {
-				"noParameterAssign": "off",
-				"useDefaultParameterLast": "error",
-				"useSingleVarDeclarator": "error",
-				"noUnusedTemplateLiteral": "error",
-				"useNumberNamespace": "error",
-				"noUselessElse": "error"
-			},
-			"performance": {
-				"noDelete": "off"
-			},
-			"suspicious": {
-				"noAssignInExpressions": "off",
-				"useIterableCallbackReturn": "off"
-			}
-		}
-	},
-	"overrides": [
-		{
-			"includes": ["**/sw.template.js"],
-			"linter": {
-				"rules": {
-					"correctness": {
-						"noUndeclaredVariables": "off"
-					}
-				}
-			},
-			"javascript": {
-				"globals": ["options"]
-			}
-		},
-		{
-			"includes": ["**/test/resorts/**/*.js"],
-			"javascript": {
-				"formatter": {
-					"quoteProperties": "preserve"
-				}
-			}
-		}
-	]
-=======
   "$schema": "node_modules/@biomejs/biome/configuration_schema.json",
   "assist": {
     "actions": {
       "source": {
-        "organizeImports": "on"
+        "organizeImports": "on",
+        "useSortedPackageJson": "on"
       }
     }
   },
@@ -110,21 +14,22 @@
     "useIgnoreFile": true
   },
   "formatter": {
-    "enabled": true
+    "enabled": true,
+    "useEditorconfig": true
   },
   "files": {
     "includes": [
       "**",
-      "!**/pnpm-lock.yaml",
-      "!**/bin/generate",
-      "!**/test/resorts/example",
-      "!**/test/replay"
+      "!bin/generate",
+      "!test/resorts/example",
+      "!test/replay",
+      "!meta/liftie.json",
+      "!templates"
     ]
   },
   "javascript": {
     "formatter": {
       "arrowParentheses": "asNeeded",
-      "indentStyle": "space",
       "quoteStyle": "single",
       "trailingCommas": "none",
       "lineWidth": 120
@@ -132,9 +37,17 @@
   },
   "json": {
     "formatter": {
-      "enabled": true,
-      "expand": "always",
-      "indentStyle": "space"
+      "expand": "always"
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "quoteStyle": "single"
     }
   },
   "linter": {
@@ -143,22 +56,29 @@
       "project": "recommended"
     },
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
+      "a11y": {
+        "useGenericFontNames": "off",
+        "noSvgWithoutTitle": "off"
+      },
       "correctness": {
         "noUnusedVariables": "error",
         "noUndeclaredDependencies": "error",
         "noUndeclaredVariables": "error",
         "noUnusedFunctionParameters": "error",
-        "useImportExtensions": "error"
+        "useImportExtensions": "error",
+        "useJsonImportAttributes": "error"
       },
       "complexity": {
         "noForEach": "off",
-        "useLiteralKeys": "off"
+        "useLiteralKeys": "off",
+        "noImportantStyles": "off"
       },
       "style": {
         "noParameterAssign": "off",
         "useDefaultParameterLast": "error",
         "useSingleVarDeclarator": "error",
+        "noDescendingSpecificity": "off",
         "noUnusedTemplateLiteral": "error",
         "useNumberNamespace": "error",
         "noUselessElse": "error"
@@ -201,5 +121,4 @@
       }
     }
   ]
->>>>>>> c1edc4af67159d170dabe3eaa0f5442d43c616b6
 }
