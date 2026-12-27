@@ -21,7 +21,7 @@ console.table(
     trails: count(r.trails),
     base: r.baseDepthInches ?? '-',
     natural: r.naturalSnowDepthInches ?? '-',
-    snow: r.snowDuringTripInches ?? '-',
+    snow: r.forecastSnowDuringTripInches ?? '-',
     score: r.overallScore ?? '-'
   }))
 );

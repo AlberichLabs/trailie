@@ -64,17 +64,16 @@ export default function score({
 
   const conditions = clamp(0, 10, points);
 
-  // bigger mountains and more snow make a longer trip worthwhile
-  let multiplier = 1;
-  multiplier += Math.min(0.25, ((openTrails ?? 0) / 200) * 0.25);
-  multiplier += Math.min(0.25, ((recentSnow ?? 0) / 20) * 0.25);
-  if (totalTrails !== null && totalTrails < 50) {
-    multiplier -= ((50 - totalTrails) / 50) * 0.3;
-  }
+  // Bigger mountains and more snow make a longer trip worthwhile. The bonus closes a part of the gap to 10,
+  // so that good resorts don't all end up with the same score, and it can't make bad conditions look good.
+  const size = Math.min(1, (openTrails ?? 0) / 200);
+  const powder = Math.min(1, (recentSnow ?? 0) / 20);
+  const bonus = ((size + powder) / 4) * (10 - conditions) * (conditions / 10);
+  const penalty = totalTrails !== null && totalTrails < 50 ? ((50 - totalTrails) / 50) * 0.3 : 0;
 
   return {
     conditions: round(conditions),
-    overall: round(clamp(0, 10, conditions * clamp(0.7, 1.5, multiplier))),
+    overall: round((conditions + bonus) * (1 - penalty)),
     missing
   };
 }

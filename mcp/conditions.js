@@ -9,6 +9,7 @@ const CACHE_TTL = 15 * 60 * 1000;
 const CONCURRENCY = 16;
 const NYC = { lat: 40.7128, lon: -74.006 };
 const MAX_DRIVE_MILES = 400;
+const MAJOR_STORM_INCHES = 24;
 
 export const catalog = JSON.parse(readFileSync(new URL('./resorts.json', import.meta.url), 'utf8'));
 
@@ -77,6 +78,13 @@ export async function getConditions(resort, { start, end }) {
     notes.push(`Snow amounts are only forecast through ${date}: more may fall later.`);
   }
 
+  if (forecast?.snowBeforeTripInches >= MAJOR_STORM_INCHES) {
+    notes.push(
+      'A major storm is forecast before the trip. Open terrain is from before the storm: ' +
+        'check for road and lift closures, avalanche danger, and flight delays.'
+    );
+  }
+
   const { conditions, overall, missing } = score({
     openPercent,
     openTrails: open.trails?.open,
@@ -102,8 +110,8 @@ export async function getConditions(resort, { start, end }) {
     ...open,
     baseDepthInches,
     naturalSnowDepthInches: raw.naturalDepth,
-    snowBeforeTripInches: forecast?.snowBeforeTripInches ?? null,
-    snowDuringTripInches: forecast?.snowDuringTripInches ?? null,
+    forecastSnowBeforeTripInches: forecast?.snowBeforeTripInches ?? null,
+    forecastSnowDuringTripInches: forecast?.snowDuringTripInches ?? null,
     forecast: forecast?.days ?? [],
     travel: travel(resort),
     notes,
@@ -126,7 +134,9 @@ export async function getMany(resorts, dates) {
 
 /** Best first, resorts without score last */
 export function rank(results) {
-  return results.toSorted((a, b) => (b.overallScore ?? -1) - (a.overallScore ?? -1));
+  return results.toSorted(
+    (a, b) => (b.overallScore ?? -1) - (a.overallScore ?? -1) || b.conditionsScore - a.conditionsScore
+  );
 }
 
 export function findResort(query) {

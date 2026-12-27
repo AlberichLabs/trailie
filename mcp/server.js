@@ -46,7 +46,7 @@ server.registerTool(
     title: 'Rank ski resorts',
     description:
       'Ranks US ski resorts on Ikon and Epic passes by conditions for a trip: open terrain right now, base depth, and ' +
-      'snow, wind and temperature forecast for the dates. Null means unknown, not zero: resorts without a score could ' +
+      'snow, wind and temperature forecast for the dates. Snow amounts are forecasts, not snow that already fell. Null means unknown, not zero: resorts without a score could ' +
       `not be checked and are not necessarily bad. ${TRAVEL_HINT} Checking all resorts can take up to a minute.`,
     inputSchema: {
       pass: z.enum(['ikon', 'epic', 'any']).default('any').describe('Ski pass'),
@@ -73,12 +73,12 @@ server.registerTool(
       })),
       noScore: all
         .filter(r => r.overallScore === null)
-        .map(({ id, name, state, snowBeforeTripInches, snowDuringTripInches, notes }) => ({
+        .map(({ id, name, state, forecastSnowBeforeTripInches, forecastSnowDuringTripInches, notes }) => ({
           id,
           name,
           state,
-          snowBeforeTripInches,
-          snowDuringTripInches,
+          forecastSnowBeforeTripInches,
+          forecastSnowDuringTripInches,
           notes
         }))
     });
