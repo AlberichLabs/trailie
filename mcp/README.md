@@ -34,7 +34,7 @@ Claude Desktop and other clients - add to the MCP configuration file:
 
 Then ask something like:
 
-> Where should I ski this weekend on Ikon? Check flights from NYC and tell me if any are cheap.
+> Where should I ski this weekend on Ikon Base? Check flights from NYC and tell me if any are cheap.
 
 ## Flights
 
@@ -51,7 +51,17 @@ These are independent projects, not part of trailie.
 Then use the `plan_trip` prompt. It ranks resorts, looks up fares for the best ones, and compares each fare to nearby
 weekends to tell if it is cheap. In Claude Code, with optional departure airports and pass:
 
-    /mcp__trailie__plan_trip JFK,LGA,EWR ikon
+    /mcp__trailie__plan_trip JFK,LGA,EWR ikon-base
+
+## Passes and blackout dates
+
+Tell your assistant exactly which pass you have: Ikon, Ikon Base, Ikon Session, Epic, or Epic Local. If you don't, it asks.
+Each resort then has `passAccess`: if you can use the pass on your dates, blackout dates, how many days you get, and if
+you need a reservation. Resorts that you can't use at all are listed apart, in `notAvailableOnPass`.
+
+Rules are for 2026-27 and are in `mcp/passes.json`. Ikon rules come from its [comparison page][ikon-compare]. Epic rules
+come from [megapass.info], because Epic's website can't be read automatically. Epic Day Pass and regional passes are not
+covered. Always confirm with your pass before you book.
 
 ## Scores
 
@@ -84,6 +94,8 @@ Parsers break when resorts change their websites. To see which ones work from yo
 Resorts are listed in `mcp/resorts.json`. `id` is the name of a parser in `lib/resorts`.
 
 [fli]: https://github.com/punitarani/fli
+[ikon-compare]: https://www.ikonpass.com/en/compare-passes
+[megapass.info]: https://megapass.info/pass/epic-local/blackout-dates/
 [Node.js]: https://nodejs.org
 [uv]: https://docs.astral.sh/uv
 [Weather.gov]: https://www.weather.gov

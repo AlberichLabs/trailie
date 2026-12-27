@@ -1,0 +1,291 @@
+{
+  "season": "2026-27",
+  "checkedOn": "2026-12-27",
+  "sources": {
+    "ikon": "https://www.ikonpass.com/en/compare-passes",
+    "epic": "https://megapass.info/pass/epic-local/blackout-dates/"
+  },
+  "passes": {
+    "ikon-full": {
+      "name": "Ikon Pass (full)",
+      "family": "ikon",
+      "notIncluded": [],
+      "blackouts": [],
+      "dayLimits": {
+        "killington": 7,
+        "sunday-river": 7,
+        "sugarloaf": 7,
+        "loon": 7,
+        "camelback": 7,
+        "sierra": 7,
+        "sunvalley": 7,
+        "alyeska": 7,
+        "summit-at-snoqualmie": 7,
+        "mtbachelor": 7,
+        "snowmass": 7,
+        "jackson-hole": 7,
+        "big-sky": 7,
+        "taos": 7,
+        "deer-valley": 7,
+        "brighton": 7,
+        "alta": 7,
+        "snowbird": 7,
+        "snowbasin": 7,
+        "highlands-harbor-springs": 7,
+        "boyne-mountain": 7,
+        "blue-mountain-pa": 7,
+        "granite-peak": 7
+      },
+      "notes": {
+        "deer-valley": "Lift reservation required.",
+        "jackson-hole": "Lift reservation required.",
+        "loon": "Lift reservation required.",
+        "snowmass": "Days are shared by Aspen Mountain, Snowmass, Aspen Highlands and Buttermilk.",
+        "alta": "Days are shared with Snowbird.",
+        "snowbird": "Days are shared with Alta.",
+        "killington": "Days are shared with Pico."
+      }
+    },
+    "ikon-base": {
+      "name": "Ikon Base Pass",
+      "family": "ikon",
+      "notIncluded": [
+        "jackson-hole",
+        "snowbasin",
+        "sunvalley",
+        "alta"
+      ],
+      "blackouts": [
+        {
+          "dates": [
+            [
+              "2026-12-26",
+              "2026-12-30"
+            ],
+            [
+              "2027-01-16",
+              "2027-01-17"
+            ],
+            [
+              "2027-02-13",
+              "2027-02-14"
+            ]
+          ],
+          "resorts": [
+            "stratton",
+            "killington",
+            "sugarbush",
+            "sunday-river",
+            "sugarloaf",
+            "loon",
+            "camelback",
+            "palisades",
+            "sierra",
+            "mammoth-lakes",
+            "june-mountain",
+            "crystal-mountain",
+            "summit-at-snoqualmie",
+            "mtbachelor",
+            "schweitzer",
+            "steamboat",
+            "snowmass",
+            "big-sky",
+            "taos",
+            "deer-valley",
+            "brighton",
+            "snowbird",
+            "highlands-harbor-springs",
+            "boyne-mountain",
+            "blue-mountain-pa",
+            "granite-peak"
+          ]
+        }
+      ],
+      "dayLimits": {
+        "killington": 5,
+        "sunday-river": 5,
+        "sugarloaf": 5,
+        "loon": 5,
+        "camelback": 5,
+        "sierra": 5,
+        "alyeska": 5,
+        "crystal-mountain": 5,
+        "summit-at-snoqualmie": 5,
+        "mtbachelor": 5,
+        "schweitzer": 5,
+        "steamboat": 5,
+        "snowmass": 5,
+        "big-sky": 5,
+        "taos": 5,
+        "deer-valley": 3,
+        "brighton": 5,
+        "snowbird": 5,
+        "highlands-harbor-springs": 5,
+        "boyne-mountain": 5,
+        "blue-mountain-pa": 5,
+        "granite-peak": 5
+      },
+      "notes": {
+        "deer-valley": "Lift reservation required.",
+        "loon": "Lift reservation required.",
+        "snowmass": "Snowmass only, not the other Aspen mountains.",
+        "snowbird": "Snowbird only, not Alta.",
+        "killington": "Days are shared with Pico."
+      }
+    },
+    "ikon-session": {
+      "name": "Ikon Session Pass",
+      "family": "ikon",
+      "notIncluded": [
+        "jackson-hole",
+        "snowbasin",
+        "sunvalley",
+        "alta",
+        "snowmass",
+        "deer-valley",
+        "snowbird"
+      ],
+      "blackouts": [
+        {
+          "dates": [
+            [
+              "2026-12-26",
+              "2026-12-30"
+            ],
+            [
+              "2027-01-16",
+              "2027-01-17"
+            ],
+            [
+              "2027-02-13",
+              "2027-02-14"
+            ]
+          ],
+          "resorts": [
+            "stratton",
+            "killington",
+            "sugarbush",
+            "snowshoe",
+            "sunday-river",
+            "sugarloaf",
+            "loon",
+            "camelback",
+            "palisades",
+            "sierra",
+            "mammoth-lakes",
+            "june-mountain",
+            "bear-mountain",
+            "alyeska",
+            "crystal-mountain",
+            "summit-at-snoqualmie",
+            "mtbachelor",
+            "schweitzer",
+            "winter-park",
+            "steamboat",
+            "copper",
+            "abasin",
+            "eldora",
+            "big-sky",
+            "taos",
+            "solitude",
+            "brighton",
+            "highlands-harbor-springs",
+            "boyne-mountain",
+            "blue-mountain-pa",
+            "granite-peak"
+          ]
+        }
+      ],
+      "dayLimits": {},
+      "notes": {
+        "stratton": "2, 3 or 4 days in total, for all resorts together.",
+        "killington": "2, 3 or 4 days in total, for all resorts together.",
+        "sugarbush": "2, 3 or 4 days in total, for all resorts together.",
+        "snowshoe": "2, 3 or 4 days in total, for all resorts together.",
+        "sunday-river": "2, 3 or 4 days in total, for all resorts together.",
+        "sugarloaf": "2, 3 or 4 days in total, for all resorts together.",
+        "loon": "Lift reservation required. 2, 3 or 4 days in total, for all resorts together.",
+        "camelback": "2, 3 or 4 days in total, for all resorts together.",
+        "palisades": "2, 3 or 4 days in total, for all resorts together.",
+        "sierra": "2, 3 or 4 days in total, for all resorts together.",
+        "mammoth-lakes": "2, 3 or 4 days in total, for all resorts together.",
+        "june-mountain": "2, 3 or 4 days in total, for all resorts together.",
+        "bear-mountain": "2, 3 or 4 days in total, for all resorts together.",
+        "alyeska": "2, 3 or 4 days in total, for all resorts together.",
+        "crystal-mountain": "2, 3 or 4 days in total, for all resorts together.",
+        "summit-at-snoqualmie": "2, 3 or 4 days in total, for all resorts together.",
+        "mtbachelor": "2, 3 or 4 days in total, for all resorts together.",
+        "schweitzer": "2, 3 or 4 days in total, for all resorts together.",
+        "winter-park": "2, 3 or 4 days in total, for all resorts together.",
+        "steamboat": "2, 3 or 4 days in total, for all resorts together.",
+        "copper": "2, 3 or 4 days in total, for all resorts together.",
+        "abasin": "2, 3 or 4 days in total, for all resorts together.",
+        "eldora": "2, 3 or 4 days in total, for all resorts together.",
+        "big-sky": "2, 3 or 4 days in total, for all resorts together.",
+        "taos": "2, 3 or 4 days in total, for all resorts together.",
+        "solitude": "2, 3 or 4 days in total, for all resorts together.",
+        "brighton": "2, 3 or 4 days in total, for all resorts together.",
+        "highlands-harbor-springs": "2, 3 or 4 days in total, for all resorts together.",
+        "boyne-mountain": "2, 3 or 4 days in total, for all resorts together.",
+        "blue-mountain-pa": "2, 3 or 4 days in total, for all resorts together.",
+        "granite-peak": "2, 3 or 4 days in total, for all resorts together."
+      }
+    },
+    "epic-full": {
+      "name": "Epic Pass (full)",
+      "family": "epic",
+      "notIncluded": [],
+      "blackouts": [],
+      "dayLimits": {
+        "telluride": 7
+      },
+      "notes": {}
+    },
+    "epic-local": {
+      "name": "Epic Local Pass",
+      "family": "epic",
+      "notIncluded": [
+        "telluride"
+      ],
+      "blackouts": [
+        {
+          "dates": [
+            [
+              "2026-11-27",
+              "2026-11-28"
+            ],
+            [
+              "2026-12-26",
+              "2026-12-31"
+            ],
+            [
+              "2027-01-16",
+              "2027-01-16"
+            ],
+            [
+              "2027-02-13",
+              "2027-02-14"
+            ]
+          ],
+          "resorts": [
+            "beavercreek",
+            "heavenly",
+            "kirkwood",
+            "northstar",
+            "parkcity",
+            "stowe",
+            "vail"
+          ]
+        }
+      ],
+      "dayLimits": {
+        "vail": 10,
+        "beavercreek": 10
+      },
+      "notes": {
+        "vail": "The 10 days are shared by Vail, Beaver Creek and Whistler Blackcomb.",
+        "beavercreek": "The 10 days are shared by Vail, Beaver Creek and Whistler Blackcomb."
+      }
+    }
+  }
+}

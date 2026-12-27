@@ -22,6 +22,7 @@ For Claude Desktop and other clients see [mcp/README.md](mcp/README.md).
 What it does, for 56 US resorts on Ikon and Epic passes:
 
 - **Ranks resorts** for your dates, by open terrain, base depth, snow, temperature and wind
+- **Knows your pass**: blackout dates, day limits, and resorts it leaves out, and asks which pass you have
 - **Forecasts snow** before and during your trip, and warns about major storms
 - **Shows lift waits** right now, at resorts that report them - mostly Epic
 - **Plans trips** with the `plan_trip` prompt: it compares fares for the best resorts to nearby weekends. You need to
