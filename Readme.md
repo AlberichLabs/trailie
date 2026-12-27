@@ -2,15 +2,44 @@
 [![Build Status][build-image]][build-url]
 [![Dependencies][deps-image]][deps-url]
 
-# liftie.info
+# trailie
 
-Clean, simple, easy to read, fast ski resort lift status.
+A fork of [Liftie], the clean, simple, easy to read, fast ski resort lift status page. This fork adds a way to ask your
+AI assistant where to ski:
 
-## MCP server
+> Where should I ski this weekend on Ikon? Check flights from NYC and tell me if any are cheap.
 
-This fork includes a local MCP server that lets AI assistants compare ski resorts: see [mcp/README.md](mcp/README.md).
+It runs on your computer and reads resort websites and Weather.gov directly: no server, account, or API key.
 
-## Features
+## Ask your AI assistant
+
+You need [Node.js] 20.11 or later. For Claude Code:
+
+    claude mcp add trailie -- npx -y github:AlberichLabs/trailie
+
+For Claude Desktop and other clients see [mcp/README.md](mcp/README.md).
+
+What it does, for 56 US resorts on Ikon and Epic passes:
+
+- **Ranks resorts** for your dates, by open terrain, base depth, snow, temperature and wind
+- **Forecasts snow** before and during your trip, and warns about major storms
+- **Shows lift waits** right now, at resorts that report them - mostly Epic
+- **Plans trips** with the `plan_trip` prompt: it compares fares for the best resorts to nearby weekends. You need to
+  add a [flight search server](mcp/README.md#flights) for that
+- **Lists travel options**: nearest airports, and driving distance and ski buses from New York City
+
+If something can't be read it is reported as unknown, and not as closed. [How scores work](mcp/README.md#scores).
+
+## What else is different from Liftie
+
+- `lib/stats` reads the number of open trails, base depth, and groomed trails, for resorts that publish it. The MCP server
+  uses it. If you run the web page yourself, its API also returns it as `stats`, but the page doesn't display it.
+- Some parsers are fixed or changed to get this data.
+
+Lift parsers, the web page, and its API come from Liftie. Fixes for these are best sent [there][Liftie]. The rest of this
+page is Liftie's documentation, and the badges above are for Liftie too.
+
+## Web page features
 
 - Displays multiple resorts on a single page.
 - Refreshes automatically every 65 seconds.
@@ -25,7 +54,7 @@ This fork includes a local MCP server that lets AI assistants compare ski resort
 - Status is cached on a server side. Regardless of the number of browser request, server will
 retrieve (and parse) the resort pages only once per minute.
 
-## How to run liftie locally
+## How to run the web page locally
 
 Clone this repo (or your fork)
 
@@ -185,6 +214,8 @@ Tags CSS (stylus) is a simplified version of [Sliding Tags][7] by [Thibaut Couro
 
 [3-Clause BSD License][BSD-3-Clause]
 
+[Liftie]: https://github.com/pirxpilot/liftie
+[Node.js]: https://nodejs.org
 [BSD-3-Clause]: https://opensource.org/licenses/BSD-3-Clause
 
 [1]: http://dribbble.com/shots/587469-Free-16px-Broccolidryiconsaniconsetitisfullof-icons
