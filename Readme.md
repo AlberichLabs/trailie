@@ -6,6 +6,10 @@
 
 Clean, simple, easy to read, fast ski resort lift status.
 
+## MCP server
+
+This fork includes a local MCP server that lets AI assistants compare ski resorts: see [mcp/README.md](mcp/README.md).
+
 ## Features
 
 - Displays multiple resorts on a single page.

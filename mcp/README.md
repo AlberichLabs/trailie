@@ -1,0 +1,62 @@
+# trailie MCP
+
+Lets an AI assistant answer *where should I ski this weekend?* It runs on your computer and reads resort websites and
+[Weather.gov] directly: there is no server, account, or API key.
+
+It covers 56 US resorts on Ikon and Epic passes, and has 2 tools:
+
+- `rank_resorts` - compares resorts by pass, region, and dates
+- `get_resort` - details for one resort, including the status of each lift
+
+It doesn't know flight prices. It returns the nearest airports, so that your assistant can look them up.
+
+## Install
+
+You need [Node.js] 20.11 or later.
+
+Claude Code:
+
+    claude mcp add trailie -- npx -y github:AlberichLabs/trailie
+
+Claude Desktop and other clients - add to the MCP configuration file:
+
+```json
+{
+  "mcpServers": {
+    "trailie": {
+      "command": "npx",
+      "args": ["-y", "github:AlberichLabs/trailie"]
+    }
+  }
+}
+```
+
+Then ask something like:
+
+> Where should I ski this weekend on Ikon? Check flights from NYC and tell me if any are cheap.
+
+## Scores
+
+`conditionsScore` (0-10) adds up open terrain (4), base depth compared to what is typical for the resort (3), natural
+snow depth (1), and fresh snow (1), and is adjusted for temperature and wind. `overallScore` also gives credit to
+bigger mountains and to more snow.
+
+Anything that can't be read is `null`, is listed in `notInScore`, and does not lower the score. If open terrain is
+unknown there is no score.
+
+- Base depth is not available for Epic resorts, so their scores depend more on open terrain.
+- Many resorts mark everything as closed in the evening. Check during the day.
+- Snow amounts are forecast from 3 to 7 days ahead, depending on the location.
+- Typical base depths are rough estimates. NYC bus prices were collected in February 2026.
+
+## Fixing resorts
+
+Parsers break when resorts change their websites. To see which ones work from your computer:
+
+    npm install
+    node mcp/check.js        # or: node mcp/check.js epic
+
+Resorts are listed in `mcp/resorts.json`. `id` is the name of a parser in `lib/resorts`.
+
+[Node.js]: https://nodejs.org
+[Weather.gov]: https://www.weather.gov

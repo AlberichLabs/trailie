@@ -1,0 +1,952 @@
+[
+  {
+    "id": "stratton",
+    "name": "Stratton Mountain",
+    "state": "VT",
+    "region": "east",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 43.1134,
+    "lon": -72.9081,
+    "airports": [
+      "ALB"
+    ],
+    "typicalBaseInches": 24,
+    "trails": 99,
+    "nycBuses": [
+      {
+        "provider": "Stratton Jitney",
+        "approxPrice": 99,
+        "url": "https://www.stratton.com/plan-your-trip/getting-here/jitney"
+      },
+      {
+        "provider": "Urban Sherpa",
+        "approxPrice": 109,
+        "url": "https://www.urbansherpatravel.com/index.php/trips/category/nycskiboard/"
+      }
+    ]
+  },
+  {
+    "id": "killington",
+    "name": "Killington Resort",
+    "state": "VT",
+    "region": "east",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 43.6262,
+    "lon": -72.7969,
+    "airports": [
+      "ALB",
+      "BTV"
+    ],
+    "typicalBaseInches": 36,
+    "trails": 155,
+    "nycBuses": [
+      {
+        "provider": "OvRride",
+        "approxPrice": 150,
+        "url": "https://ovrride.com/destination/killington/"
+      },
+      {
+        "provider": "Urban Sherpa",
+        "approxPrice": 119,
+        "url": "https://www.urbansherpatravel.com/index.php/trips/category/nycskiboard/"
+      }
+    ]
+  },
+  {
+    "id": "sugarbush",
+    "name": "Sugarbush Resort",
+    "state": "VT",
+    "region": "east",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 44.1359,
+    "lon": -72.8948,
+    "airports": [
+      "BTV"
+    ],
+    "typicalBaseInches": 24,
+    "trails": 111,
+    "nycBuses": [
+      {
+        "provider": "Miramar Ski Club (includes lodging and meals)",
+        "approxPrice": 200,
+        "url": "https://miramar.org/ski-bus-nyc-ski-trip-nyc/"
+      }
+    ]
+  },
+  {
+    "id": "snowshoe",
+    "name": "Snowshoe Mountain",
+    "state": "WV",
+    "region": "east",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 38.4116,
+    "lon": -79.9946,
+    "airports": [
+      "CRW"
+    ],
+    "typicalBaseInches": 15,
+    "trails": 60
+  },
+  {
+    "id": "sunday-river",
+    "name": "Sunday River",
+    "state": "ME",
+    "region": "east",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 44.4735,
+    "lon": -70.8569,
+    "airports": [
+      "PWM"
+    ],
+    "typicalBaseInches": 20,
+    "trails": 144
+  },
+  {
+    "id": "sugarloaf",
+    "name": "Sugarloaf",
+    "state": "ME",
+    "region": "east",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 45.0315,
+    "lon": -70.3132,
+    "airports": [
+      "PWM",
+      "BGR"
+    ],
+    "typicalBaseInches": 25,
+    "trails": 176
+  },
+  {
+    "id": "loon",
+    "name": "Loon Mountain",
+    "state": "NH",
+    "region": "east",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 44.036,
+    "lon": -71.6213,
+    "airports": [
+      "MHT",
+      "BOS"
+    ],
+    "typicalBaseInches": 20,
+    "trails": 73
+  },
+  {
+    "id": "camelback",
+    "name": "Camelback Resort",
+    "state": "PA",
+    "region": "east",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 41.0506,
+    "lon": -75.3524,
+    "airports": [
+      "ABE"
+    ],
+    "typicalBaseInches": 12,
+    "trails": 39,
+    "nycBuses": [
+      {
+        "provider": "NYC Snow Bus",
+        "approxPrice": 59,
+        "url": "https://nycsnowbus.com/"
+      }
+    ]
+  },
+  {
+    "id": "palisades",
+    "name": "Palisades Tahoe",
+    "state": "CA",
+    "region": "west",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 39.171,
+    "lon": -120.255,
+    "airports": [
+      "RNO",
+      "SMF"
+    ],
+    "typicalBaseInches": 30,
+    "trails": 170
+  },
+  {
+    "id": "sierra",
+    "name": "Sierra-at-Tahoe",
+    "state": "CA",
+    "region": "west",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 38.8009,
+    "lon": -120.0809,
+    "airports": [
+      "RNO",
+      "SMF"
+    ],
+    "typicalBaseInches": 25,
+    "trails": 50
+  },
+  {
+    "id": "mammoth-lakes",
+    "name": "Mammoth Mountain",
+    "state": "CA",
+    "region": "west",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 37.6305,
+    "lon": -119.0326,
+    "airports": [
+      "MMH",
+      "RNO"
+    ],
+    "typicalBaseInches": 40,
+    "trails": 150
+  },
+  {
+    "id": "june-mountain",
+    "name": "June Mountain",
+    "state": "CA",
+    "region": "west",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 37.7683,
+    "lon": -119.0804,
+    "airports": [
+      "MMH",
+      "RNO"
+    ],
+    "typicalBaseInches": 30,
+    "trails": 35
+  },
+  {
+    "id": "bear-mountain",
+    "name": "Big Bear Mountain",
+    "state": "CA",
+    "region": "west",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 34.2364,
+    "lon": -116.8894,
+    "airports": [
+      "ONT",
+      "LAX"
+    ],
+    "typicalBaseInches": 12,
+    "trails": 89
+  },
+  {
+    "id": "sunvalley",
+    "name": "Sun Valley",
+    "state": "ID",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 43.6841,
+    "lon": -114.3514,
+    "airports": [
+      "SUN",
+      "BOI"
+    ],
+    "typicalBaseInches": 30,
+    "trails": 131
+  },
+  {
+    "id": "alyeska",
+    "name": "Alyeska Resort",
+    "state": "AK",
+    "region": "west",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 60.9701,
+    "lon": -149.0984,
+    "airports": [
+      "ANC"
+    ],
+    "typicalBaseInches": 50,
+    "trails": 76
+  },
+  {
+    "id": "crystal-mountain",
+    "name": "Crystal Mountain",
+    "state": "WA",
+    "region": "west",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 46.9282,
+    "lon": -121.5044,
+    "airports": [
+      "SEA"
+    ],
+    "typicalBaseInches": 40,
+    "trails": 57
+  },
+  {
+    "id": "summit-at-snoqualmie",
+    "name": "The Summit at Snoqualmie",
+    "state": "WA",
+    "region": "west",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 47.4192,
+    "lon": -121.4116,
+    "airports": [
+      "SEA"
+    ],
+    "typicalBaseInches": 35,
+    "trails": 78
+  },
+  {
+    "id": "mtbachelor",
+    "name": "Mt. Bachelor",
+    "state": "OR",
+    "region": "west",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 43.9889,
+    "lon": -121.6811,
+    "airports": [
+      "RDM",
+      "PDX"
+    ],
+    "typicalBaseInches": 45,
+    "trails": 123
+  },
+  {
+    "id": "schweitzer",
+    "name": "Schweitzer",
+    "state": "ID",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 48.3584,
+    "lon": -116.6346,
+    "airports": [
+      "GEG"
+    ],
+    "typicalBaseInches": 35,
+    "trails": 92
+  },
+  {
+    "id": "winter-park",
+    "name": "Winter Park Resort",
+    "state": "CO",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 39.8915,
+    "lon": -105.7642,
+    "airports": [
+      "DEN"
+    ],
+    "typicalBaseInches": 30,
+    "trails": 171
+  },
+  {
+    "id": "steamboat",
+    "name": "Steamboat",
+    "state": "CO",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 40.4582,
+    "lon": -106.8057,
+    "airports": [
+      "HDN",
+      "DEN"
+    ],
+    "typicalBaseInches": 35,
+    "trails": 164
+  },
+  {
+    "id": "snowmass",
+    "name": "Aspen Snowmass",
+    "state": "CO",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 39.2132,
+    "lon": -106.9463,
+    "airports": [
+      "ASE",
+      "EGE",
+      "DEN"
+    ],
+    "typicalBaseInches": 35,
+    "trails": 363
+  },
+  {
+    "id": "copper",
+    "name": "Copper Mountain",
+    "state": "CO",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 39.5022,
+    "lon": -106.1507,
+    "airports": [
+      "DEN",
+      "EGE"
+    ],
+    "typicalBaseInches": 30,
+    "trails": 140
+  },
+  {
+    "id": "abasin",
+    "name": "Arapahoe Basin",
+    "state": "CO",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 39.6421,
+    "lon": -105.8719,
+    "airports": [
+      "DEN"
+    ],
+    "typicalBaseInches": 35,
+    "trails": 147
+  },
+  {
+    "id": "eldora",
+    "name": "Eldora Mountain Resort",
+    "state": "CO",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 39.9372,
+    "lon": -105.5847,
+    "airports": [
+      "DEN"
+    ],
+    "typicalBaseInches": 25,
+    "trails": 53
+  },
+  {
+    "id": "jackson-hole",
+    "name": "Jackson Hole Mountain Resort",
+    "state": "WY",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 43.5875,
+    "lon": -110.8279,
+    "airports": [
+      "JAC",
+      "IDA"
+    ],
+    "typicalBaseInches": 45,
+    "trails": 130
+  },
+  {
+    "id": "big-sky",
+    "name": "Big Sky Resort",
+    "state": "MT",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 45.2858,
+    "lon": -111.4013,
+    "airports": [
+      "BZN"
+    ],
+    "typicalBaseInches": 40,
+    "trails": 319
+  },
+  {
+    "id": "taos",
+    "name": "Taos Ski Valley",
+    "state": "NM",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 36.596,
+    "lon": -105.4545,
+    "airports": [
+      "SAF",
+      "ABQ"
+    ],
+    "typicalBaseInches": 25,
+    "trails": 120
+  },
+  {
+    "id": "deer-valley",
+    "name": "Deer Valley Resort",
+    "state": "UT",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 40.6374,
+    "lon": -111.4831,
+    "airports": [
+      "SLC"
+    ],
+    "typicalBaseInches": 35,
+    "trails": 103
+  },
+  {
+    "id": "solitude",
+    "name": "Solitude Mountain Resort",
+    "state": "UT",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 40.6211,
+    "lon": -111.5933,
+    "airports": [
+      "SLC"
+    ],
+    "typicalBaseInches": 40,
+    "trails": 82
+  },
+  {
+    "id": "brighton",
+    "name": "Brighton",
+    "state": "UT",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 40.5981,
+    "lon": -111.5832,
+    "airports": [
+      "SLC"
+    ],
+    "typicalBaseInches": 45,
+    "trails": 76
+  },
+  {
+    "id": "alta",
+    "name": "Alta Ski Area",
+    "state": "UT",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 40.5883,
+    "lon": -111.6371,
+    "airports": [
+      "SLC"
+    ],
+    "typicalBaseInches": 55,
+    "trails": 118
+  },
+  {
+    "id": "snowbird",
+    "name": "Snowbird",
+    "state": "UT",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 40.5828,
+    "lon": -111.6563,
+    "airports": [
+      "SLC"
+    ],
+    "typicalBaseInches": 55,
+    "trails": 149
+  },
+  {
+    "id": "snowbasin",
+    "name": "Snowbasin",
+    "state": "UT",
+    "region": "rockies",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 41.216,
+    "lon": -111.8569,
+    "airports": [
+      "SLC"
+    ],
+    "typicalBaseInches": 40,
+    "trails": 115
+  },
+  {
+    "id": "highlands-harbor-springs",
+    "name": "The Highlands",
+    "state": "MI",
+    "region": "midwest",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 45.485,
+    "lon": -84.9453,
+    "airports": [
+      "PLN",
+      "TVC"
+    ],
+    "typicalBaseInches": 18,
+    "trails": 55
+  },
+  {
+    "id": "boyne-mountain",
+    "name": "Boyne Mountain",
+    "state": "MI",
+    "region": "midwest",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 45.1633,
+    "lon": -84.9317,
+    "airports": [
+      "PLN",
+      "TVC"
+    ],
+    "typicalBaseInches": 18,
+    "trails": 65
+  },
+  {
+    "id": "blue-mountain-pa",
+    "name": "Blue Mountain",
+    "state": "PA",
+    "region": "east",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 40.8107,
+    "lon": -75.5234,
+    "airports": [
+      "ABE"
+    ]
+  },
+  {
+    "id": "granite-peak",
+    "name": "Granite Peak",
+    "state": "WI",
+    "region": "midwest",
+    "passes": [
+      "ikon"
+    ],
+    "lat": 44.9328,
+    "lon": -89.6832,
+    "airports": [
+      "CWA"
+    ]
+  },
+  {
+    "id": "vail",
+    "name": "Vail",
+    "state": "CO",
+    "region": "rockies",
+    "passes": [
+      "epic"
+    ],
+    "lat": 39.605,
+    "lon": -106.3562,
+    "airports": [
+      "EGE",
+      "DEN"
+    ]
+  },
+  {
+    "id": "beavercreek",
+    "name": "Beaver Creek",
+    "state": "CO",
+    "region": "rockies",
+    "passes": [
+      "epic"
+    ],
+    "lat": 39.6005,
+    "lon": -106.5179,
+    "airports": [
+      "EGE",
+      "DEN"
+    ]
+  },
+  {
+    "id": "breck",
+    "name": "Breckenridge",
+    "state": "CO",
+    "region": "rockies",
+    "passes": [
+      "epic"
+    ],
+    "lat": 39.4807,
+    "lon": -106.0662,
+    "airports": [
+      "DEN",
+      "EGE"
+    ]
+  },
+  {
+    "id": "keystone",
+    "name": "Keystone",
+    "state": "CO",
+    "region": "rockies",
+    "passes": [
+      "epic"
+    ],
+    "lat": 39.605,
+    "lon": -105.9534,
+    "airports": [
+      "DEN",
+      "EGE"
+    ]
+  },
+  {
+    "id": "crested-butte",
+    "name": "Crested Butte",
+    "state": "CO",
+    "region": "rockies",
+    "passes": [
+      "epic"
+    ],
+    "lat": 38.8995,
+    "lon": -106.9648,
+    "airports": [
+      "GUC",
+      "MTJ"
+    ]
+  },
+  {
+    "id": "telluride",
+    "name": "Telluride",
+    "state": "CO",
+    "region": "rockies",
+    "passes": [
+      "epic"
+    ],
+    "lat": 37.933,
+    "lon": -107.8507,
+    "airports": [
+      "MTJ"
+    ]
+  },
+  {
+    "id": "parkcity",
+    "name": "Park City Mountain",
+    "state": "UT",
+    "region": "rockies",
+    "passes": [
+      "epic"
+    ],
+    "lat": 40.6514,
+    "lon": -111.5081,
+    "airports": [
+      "SLC"
+    ]
+  },
+  {
+    "id": "heavenly",
+    "name": "Heavenly",
+    "state": "CA",
+    "region": "west",
+    "passes": [
+      "epic"
+    ],
+    "lat": 38.9366,
+    "lon": -119.9396,
+    "airports": [
+      "RNO",
+      "SMF"
+    ]
+  },
+  {
+    "id": "northstar",
+    "name": "Northstar",
+    "state": "CA",
+    "region": "west",
+    "passes": [
+      "epic"
+    ],
+    "lat": 39.2752,
+    "lon": -120.1221,
+    "airports": [
+      "RNO",
+      "SMF"
+    ]
+  },
+  {
+    "id": "kirkwood",
+    "name": "Kirkwood",
+    "state": "CA",
+    "region": "west",
+    "passes": [
+      "epic"
+    ],
+    "lat": 38.6832,
+    "lon": -120.0669,
+    "airports": [
+      "RNO",
+      "SMF"
+    ]
+  },
+  {
+    "id": "stevens",
+    "name": "Stevens Pass",
+    "state": "WA",
+    "region": "west",
+    "passes": [
+      "epic"
+    ],
+    "lat": 47.7605,
+    "lon": -121.4212,
+    "airports": [
+      "SEA"
+    ]
+  },
+  {
+    "id": "stowe",
+    "name": "Stowe",
+    "state": "VT",
+    "region": "east",
+    "passes": [
+      "epic"
+    ],
+    "lat": 44.5305,
+    "lon": -72.7869,
+    "airports": [
+      "BTV"
+    ],
+    "nycBuses": [
+      {
+        "provider": "OvRride",
+        "approxPrice": 175,
+        "url": "https://ovrride.com/ovr-snow-bus/"
+      }
+    ]
+  },
+  {
+    "id": "okemo",
+    "name": "Okemo",
+    "state": "VT",
+    "region": "east",
+    "passes": [
+      "epic"
+    ],
+    "lat": 43.4018,
+    "lon": -72.7167,
+    "airports": [
+      "ALB",
+      "BTV"
+    ]
+  },
+  {
+    "id": "mountsnow",
+    "name": "Mount Snow",
+    "state": "VT",
+    "region": "east",
+    "passes": [
+      "epic"
+    ],
+    "lat": 42.9682,
+    "lon": -72.8936,
+    "airports": [
+      "ALB",
+      "BDL"
+    ],
+    "nycBuses": [
+      {
+        "provider": "Urban Sherpa",
+        "approxPrice": 99,
+        "url": "https://www.urbansherpatravel.com/index.php/trips/category/nycskiboard/"
+      }
+    ]
+  },
+  {
+    "id": "hunter",
+    "name": "Hunter Mountain",
+    "state": "NY",
+    "region": "east",
+    "passes": [
+      "epic"
+    ],
+    "lat": 42.205,
+    "lon": -74.2087,
+    "airports": [
+      "ALB"
+    ],
+    "nycBuses": [
+      {
+        "provider": "NYC Snow Bus",
+        "approxPrice": 65,
+        "url": "https://nycsnowbus.com/"
+      },
+      {
+        "provider": "Urban Sherpa",
+        "approxPrice": 59,
+        "url": "https://www.urbansherpatravel.com/index.php/trips/category/nycskiboard/"
+      }
+    ]
+  },
+  {
+    "id": "attitash",
+    "name": "Attitash",
+    "state": "NH",
+    "region": "east",
+    "passes": [
+      "epic"
+    ],
+    "lat": 44.0778,
+    "lon": -71.2828,
+    "airports": [
+      "PWM",
+      "MHT"
+    ]
+  },
+  {
+    "id": "wildcat",
+    "name": "Wildcat",
+    "state": "NH",
+    "region": "east",
+    "passes": [
+      "epic"
+    ],
+    "lat": 44.2646,
+    "lon": -71.2367,
+    "airports": [
+      "PWM",
+      "MHT"
+    ]
+  },
+  {
+    "id": "mount-sunapee",
+    "name": "Mount Sunapee",
+    "state": "NH",
+    "region": "east",
+    "passes": [
+      "epic"
+    ],
+    "lat": 43.3412,
+    "lon": -72.0754,
+    "airports": [
+      "MHT"
+    ]
+  }
+]
