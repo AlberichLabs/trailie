@@ -60,12 +60,24 @@ export function summarize({ lifts, stats }, hour) {
     notes.push('Open terrain is based on lifts: trail status is not available.');
   }
 
+  const waits = Object.entries(stats?.waits ?? {});
+  const [longest] = waits.toSorted(([, a], [, b]) => b - a);
+
   return {
     openPercent,
     trails: trailCount,
     lifts: liftCount,
     liftStatus: names.length > 0 ? status : null,
     groomed: trailCount ? (stats.groomed ?? null) : null,
+    // right now, and only for lifts that report it
+    liftWaits: longest
+      ? {
+          liftsReporting: waits.length,
+          averageMinutes: Math.round(waits.reduce((sum, [, minutes]) => sum + minutes, 0) / waits.length),
+          longest: { lift: longest[0], minutes: longest[1] },
+          minutes: stats.waits
+        }
+      : null,
     // parsers use 0 when they can't find base depth
     baseDepthInches: stats?.baseDepth > 0 ? stats.baseDepth : null,
     notes

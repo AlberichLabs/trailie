@@ -21,3 +21,10 @@ test('vail stats should count trails and lifts', async () => {
 test('vail stats should be empty if there is no terrain feed', async () => {
   assert.equal(await parse('snowbasin'), null);
 });
+
+test('vail stats should have wait times of open lifts that report it', async () => {
+  const { waits } = await parse('okemo');
+  assert.equal(waits['Sunburst Six'], 13);
+  assert.equal('Sunshine Quad' in waits, false);
+  assert.equal((await parse('heavenly')).waits, undefined);
+});

@@ -16,9 +16,9 @@ export const catalog = JSON.parse(readFileSync(new URL('./resorts.json', import.
 const cache = new Map();
 
 /** Keeps raw data for a while: trip dates can change between calls, but the data doesn't */
-function fetchAll(resort) {
+function fetchAll(resort, maxAge) {
   const cached = cache.get(resort.id);
-  if (cached && Date.now() - cached.at < CACHE_TTL) {
+  if (cached && Date.now() - cached.at < maxAge) {
     return cached.data;
   }
   const signal = AbortSignal.timeout(TIMEOUT);
@@ -59,8 +59,8 @@ function hourAt(date, timeZone = 'America/New_York') {
   return Number(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone }).format(date));
 }
 
-export async function getConditions(resort, { start, end }) {
-  const raw = await fetchAll(resort);
+export async function getConditions(resort, { start, end }, maxAge = CACHE_TTL) {
+  const raw = await fetchAll(resort, maxAge);
   const { notes, openPercent, baseDepthInches, ...open } = terrain.summarize(
     raw.terrain,
     hourAt(raw.at, raw.forecast?.timeZone)

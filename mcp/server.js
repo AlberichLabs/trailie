@@ -12,6 +12,13 @@ console.log = console.error;
 process.on('uncaughtException', err => console.error('Uncaught exception', err));
 process.on('unhandledRejection', err => console.error('Unhandled rejection', err));
 
+// wait times change quickly
+const SINGLE_RESORT_MAX_AGE = 2 * 60 * 1000;
+
+const WAITS_HINT =
+  'liftWaits are lift lines in minutes at checkedAt, mostly reported by Epic resorts: null means not reported, not that ' +
+  'there are no lines. They are not in the score, and do not predict lines on another day.';
+
 const TRAVEL_HINT =
   'It does not know flight prices: look these up with a flight search tool, for the returned airports, before recommending a trip. ' +
   'Bus prices are approximate and were collected in February 2026: confirm them with the provider.';
@@ -47,7 +54,7 @@ server.registerTool(
     description:
       'Ranks US ski resorts on Ikon and Epic passes by conditions for a trip: open terrain right now, base depth, and ' +
       'snow, wind and temperature forecast for the dates. Snow amounts are forecasts, not snow that already fell. Null means unknown, not zero: resorts without a score could ' +
-      `not be checked and are not necessarily bad. ${TRAVEL_HINT} Checking all resorts can take up to a minute.`,
+      `not be checked and are not necessarily bad. ${WAITS_HINT} ${TRAVEL_HINT} Checking all resorts can take up to a minute.`,
     inputSchema: {
       pass: z.enum(['ikon', 'epic', 'any']).default('any').describe('Ski pass'),
       region: z.enum(['east', 'midwest', 'rockies', 'west', 'any']).default('any').describe('Part of the US'),
@@ -66,9 +73,10 @@ server.registerTool(
     return reply({
       trip,
       checked: all.length,
-      // status of each lift and full forecast are only in get_resort
-      resorts: scored.slice(0, limit).map(({ liftStatus, forecast, ...r }) => ({
+      // status and wait of each lift, and full forecast are only in get_resort
+      resorts: scored.slice(0, limit).map(({ liftStatus, liftWaits, forecast, ...r }) => ({
         ...r,
+        liftWaits: liftWaits && { ...liftWaits, minutes: undefined },
         forecast: forecast.map(({ details, ...day }) => day)
       })),
       noScore: all
@@ -89,7 +97,7 @@ server.registerTool(
   'get_resort',
   {
     title: 'Get ski resort conditions',
-    description: `Detailed conditions for a single resort, including status of each lift and full forecast. ${TRAVEL_HINT}`,
+    description: `Detailed conditions for a single resort, including status and current wait time of each lift, and full forecast. ${WAITS_HINT} ${TRAVEL_HINT}`,
     inputSchema: {
       resort: z.string().min(1).describe('Name or id, eg. "Stowe"'),
       ...dates
@@ -102,7 +110,7 @@ server.registerTool(
       throw new Error(`Unknown resort "${query}". Available: ${catalog.map(r => r.name).join(', ')}`);
     }
     const trip = tripDates(rest);
-    const [conditions, url] = await Promise.all([getConditions(resort, trip), getUrl(resort)]);
+    const [conditions, url] = await Promise.all([getConditions(resort, trip, SINGLE_RESORT_MAX_AGE), getUrl(resort)]);
     return reply({ trip, ...conditions, url });
   }
 );

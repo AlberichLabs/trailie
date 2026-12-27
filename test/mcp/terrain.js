@@ -38,3 +38,15 @@ test('terrain should distinguish closed resorts from the end of the day', () => 
   assert.equal(summarize(closed, NOON).openPercent, 0);
   assert.equal(summarize(closed, 20).openPercent, null);
 });
+
+test('lift waits should be unknown unless they are reported', () => {
+  const trails = { open: 10, total: 20 };
+  assert.equal(summarize({ lifts: lifts('open'), stats: { trails } }, NOON).liftWaits, null);
+  const waits = { A: 0, B: 13, C: 2 };
+  assert.deepEqual(summarize({ lifts: lifts('open'), stats: { trails, waits } }, NOON).liftWaits, {
+    liftsReporting: 3,
+    averageMinutes: 5,
+    longest: { lift: 'B', minutes: 13 },
+    minutes: waits
+  });
+});

@@ -6,7 +6,7 @@ Lets an AI assistant answer *where should I ski this weekend?* It runs on your c
 It covers 56 US resorts on Ikon and Epic passes, and has 2 tools:
 
 - `rank_resorts` - compares resorts by pass, region, and dates
-- `get_resort` - details for one resort, including the status of each lift
+- `get_resort` - details for one resort, including the status of each lift and its current wait
 
 It doesn't know flight prices. It returns the nearest airports, so that your assistant can look them up: see
 [Flights](#flights).
@@ -66,6 +66,13 @@ unknown there is no score.
 - Many resorts mark everything as closed in the evening. Check during the day.
 - Snow amounts are forecast from 3 to 7 days ahead, depending on the location.
 - Typical base depths are rough estimates. NYC bus prices were collected in February 2026.
+
+## Lift waits
+
+`liftWaits` is how long the lines are right now, in minutes, for lifts that report it. It comes from the resorts: most
+Epic ones publish it for some of their lifts. Ikon resorts don't, so it is `null` for them, which means unknown.
+
+Waits are not a part of the score, because a line today says little about the weekend.
 
 ## Fixing resorts
 
