@@ -8,7 +8,8 @@ It covers 56 US resorts on Ikon and Epic passes, and has 2 tools:
 - `rank_resorts` - compares resorts by pass, region, and dates
 - `get_resort` - details for one resort, including the status of each lift
 
-It doesn't know flight prices. It returns the nearest airports, so that your assistant can look them up.
+It doesn't know flight prices. It returns the nearest airports, so that your assistant can look them up: see
+[Flights](#flights).
 
 ## Install
 
@@ -35,6 +36,23 @@ Then ask something like:
 
 > Where should I ski this weekend on Ikon? Check flights from NYC and tell me if any are cheap.
 
+## Flights
+
+Add a flight search server next to this one, and your assistant will use both. Any will do, for example:
+
+- [fli] - runs on your computer, no account. It reads Google Flights unofficially, so it can break. Needs [uv].
+
+      claude mcp add flights -- uvx --from "flights[mcp]" fli-mcp
+
+- Kiwi.com - add it from the connector directory on claude.ai. Nothing to install, no account. Your searches go to them.
+
+These are independent projects, not part of trailie.
+
+Then use the `plan_trip` prompt. It ranks resorts, looks up fares for the best ones, and compares each fare to nearby
+weekends to tell if it is cheap. In Claude Code, with optional departure airports and pass:
+
+    /mcp__trailie__plan_trip JFK,LGA,EWR ikon
+
 ## Scores
 
 `conditionsScore` (0-10) adds up open terrain (4), base depth compared to what is typical for the resort (3), natural
@@ -58,5 +76,7 @@ Parsers break when resorts change their websites. To see which ones work from yo
 
 Resorts are listed in `mcp/resorts.json`. `id` is the name of a parser in `lib/resorts`.
 
+[fli]: https://github.com/punitarani/fli
 [Node.js]: https://nodejs.org
+[uv]: https://docs.astral.sh/uv
 [Weather.gov]: https://www.weather.gov

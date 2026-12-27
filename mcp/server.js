@@ -13,7 +13,7 @@ process.on('uncaughtException', err => console.error('Uncaught exception', err))
 process.on('unhandledRejection', err => console.error('Unhandled rejection', err));
 
 const TRAVEL_HINT =
-  'It does not know flight prices: look these up separately, for the returned airports, before recommending a trip. ' +
+  'It does not know flight prices: look these up with a flight search tool, for the returned airports, before recommending a trip. ' +
   'Bus prices are approximate and were collected in February 2026: confirm them with the provider.';
 
 const date = z
@@ -104,6 +104,31 @@ server.registerTool(
     const trip = tripDates(rest);
     const [conditions, url] = await Promise.all([getConditions(resort, trip), getUrl(resort)]);
     return reply({ trip, ...conditions, url });
+  }
+);
+
+server.registerPrompt(
+  'plan_trip',
+  {
+    title: 'Plan a ski trip',
+    description: 'Finds resorts with good snow and cheap flights. Needs a flight search tool from another server.',
+    argsSchema: {
+      from: z.string().optional().describe('Departure airports, eg. JFK,LGA,EWR'),
+      pass: z.string().optional().describe('ikon, epic or any'),
+      start_date: z.string().optional().describe('First ski day, YYYY-MM-DD'),
+      end_date: z.string().optional().describe('Last ski day, YYYY-MM-DD')
+    }
+  },
+  ({ from = 'JFK,LGA,EWR', pass = 'any', ...rest }) => {
+    const { start, end } = tripDates(rest);
+    const text = `Plan a ski trip from ${from}, skiing ${start} to ${end}, pass: ${pass}.
+
+1. Call rank_resorts for these dates and this pass, with limit 15.
+2. Group the best resorts by nearby airport, and pick up to 4 airports. Skip flights for resorts within driving distance.
+3. For each airport use a flight search tool to find round trips from ${from}, arriving by the evening before ${start} and returning on the evening of ${end}. If there is no flight search tool, say so and don't guess prices.
+4. To tell if a price is cheap, compare it to the same trip on 2 or 3 nearby weekends. Holiday weekends are not a fair comparison. If you didn't compare, don't call it cheap.
+5. Recommend one trip and one backup, with a drive or bus option if one is close in quality. For each give: snow and open terrain, total fare with airline and times, how that fare compares, and what could go wrong. Forecast snow has not fallen yet. Say what is unknown. Don't book anything.`;
+    return { messages: [{ role: 'user', content: { type: 'text', text } }] };
   }
 );
 

@@ -52,6 +52,11 @@ test('server should list tools and reject bad input', async () => {
       tools.map(t => t.name),
       ['rank_resorts', 'get_resort']
     );
+    const { messages } = await client.getPrompt({
+      name: 'plan_trip',
+      arguments: { from: 'BOS', start_date: '2027-01-09', end_date: '2027-01-10' }
+    });
+    assert.match(messages[0].content.text, /from BOS, skiing 2027-01-09 to 2027-01-10, pass: any/);
     const { isError, content } = await client.callTool({ name: 'get_resort', arguments: { resort: 'nowhere' } });
     assert.ok(isError);
     assert.match(content[0].text, /Unknown resort/);
