@@ -1,14 +1,14 @@
 {
-    "name": "Snow Summit",
-    "url": {
-        "host": "https://www.bigbearmountainresort.com",
-        "pathname": "/mountain-information"
-    },
-    "tags": [
-        "California"
-    ],
-    "ll": [
-        -116.8904,
-        34.2384
-    ]
+  "name": "Snow Summit",
+  "url": {
+    "host": "https://www.bigbearmountainresort.com",
+    "pathname": "/mountain-information"
+  },
+  "tags": [
+    "California"
+  ],
+  "ll": [
+    -116.8904,
+    34.2384
+  ]
 }
