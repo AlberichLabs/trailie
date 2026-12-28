@@ -13,6 +13,9 @@ console.log = console.error;
 process.on('uncaughtException', err => console.error('Uncaught exception', err));
 process.on('unhandledRejection', err => console.error('Unhandled rejection', err));
 
+// how many of the best resorts have all details in the ranking
+const DETAILED = 5;
+
 const ASK_TIMEOUT = 5 * 60 * 1000;
 
 // wait times change quickly
@@ -113,6 +116,42 @@ function passDetails(pass) {
   };
 }
 
+// Results are read by a model: every field costs tokens, so only the best resorts have all of them
+
+/** Status and wait of each lift, and full forecast are only in get_resort */
+function detailed({ liftStatus, liftWaits, forecast, checkedAt, ...r }) {
+  return {
+    ...r,
+    liftWaits: liftWaits && { ...liftWaits, minutes: undefined },
+    forecast: forecast.map(({ details, ...day }) => day),
+    checkedAt
+  };
+}
+
+function short(r) {
+  return {
+    id: r.id,
+    name: r.name,
+    state: r.state,
+    overallScore: r.overallScore,
+    openPercent: r.openPercent,
+    forecastSnowBeforeTripInches: r.forecastSnowBeforeTripInches,
+    forecastSnowDuringTripInches: r.forecastSnowDuringTripInches,
+    airports: r.travel.airports,
+    passAccess: r.passAccess.map(({ pass, usable, blackoutDates }) => ({ pass, usable, blackoutDates }))
+  };
+}
+
+/** Most resorts have no score for the same reason */
+function noScore(resorts) {
+  const reasons = {};
+  for (const { name, notes } of resorts) {
+    reasons[notes[0]] ??= [];
+    reasons[notes[0]].push(name);
+  }
+  return Object.entries(reasons).map(([reason, resorts]) => ({ reason, resorts }));
+}
+
 const reply = data => ({ content: [{ type: 'text', text: JSON.stringify(data) }] });
 
 const server = new McpServer({ name: 'trailie', version: '0.1.0' });
@@ -133,7 +172,13 @@ server.registerTool(
         .describe('Exact pass the user has. `ikon` or `epic` if they only said that. Leave out if they did not say.'),
       region: z.enum(['east', 'midwest', 'rockies', 'west', 'any']).default('any').describe('Part of the US'),
       ...dates,
-      limit: z.number().int().min(1).max(60).default(10).describe('How many scored resorts to return')
+      limit: z
+        .number()
+        .int()
+        .min(1)
+        .max(60)
+        .default(10)
+        .describe(`How many scored resorts to return: the best ${DETAILED} with all details, others in moreResorts`)
     },
     annotations
   },
@@ -153,25 +198,18 @@ server.registerTool(
       trip,
       ...passDetails(pass),
       checked: everything.length,
-      // status and wait of each lift, and full forecast are only in get_resort
-      resorts: scored.slice(0, limit).map(({ liftStatus, liftWaits, forecast, ...r }) => ({
-        ...r,
-        liftWaits: liftWaits && { ...liftWaits, minutes: undefined },
-        forecast: forecast.map(({ details, ...day }) => day)
-      })),
-      noScore: all
-        .filter(r => r.overallScore === null)
-        .map(({ id, name, state, forecastSnowBeforeTripInches, forecastSnowDuringTripInches, notes }) => ({
-          id,
-          name,
-          state,
-          forecastSnowBeforeTripInches,
-          forecastSnowDuringTripInches,
-          notes
-        })),
+      resorts: scored.slice(0, Math.min(limit, DETAILED)).map(detailed),
+      moreResorts: scored.slice(DETAILED, limit).map(short),
+      noScore: noScore(all.filter(r => r.overallScore === null)),
       notAvailableOnPass: everything
         .filter(isUnavailable)
-        .map(({ id, name, overallScore, passAccess }) => ({ id, name, overallScore, passAccess }))
+        .map(({ id, name, overallScore, passAccess: [{ reason, blackoutDates }] }) => ({
+          id,
+          name,
+          overallScore,
+          reason,
+          blackoutDates
+        }))
     });
   }
 );
@@ -202,7 +240,8 @@ server.registerPrompt(
   'plan_trip',
   {
     title: 'Plan a ski trip',
-    description: 'Finds resorts with good snow and cheap flights. Needs a flight search tool from another server.',
+    description:
+      'Ranks resorts by snow, then looks up flights for the one you pick. Needs a flight search tool from another server.',
     argsSchema: {
       from: z.string().optional().describe('Departure airports, eg. JFK,LGA,EWR'),
       pass: z
@@ -217,15 +256,15 @@ server.registerPrompt(
     const { start, end } = tripDates(rest);
     const text = `Plan a ski trip from ${from}, skiing ${start} to ${end}, pass: ${pass ?? 'not said'}.
 
-1. Call rank_resorts for these dates, with limit 15. ${
+1. Call rank_resorts for these dates, with limit 10. ${
       passes[pass] || pass === 'any'
         ? 'Use this pass.'
         : `I didn't say exactly which pass I have${pass ? `, only ${pass}` : ''}: ${pass ? 'send that' : 'leave pass out'}, and I may be asked.`
     } If the result has askUser, ask me that and wait for my answer before you go on. Skip resorts that are blacked out.
-2. Group the best resorts by nearby airport, and pick up to 4 airports. Skip flights for resorts within driving distance.
-3. For each airport use a flight search tool to find round trips from ${from}, arriving by the evening before ${start} and returning on the evening of ${end}. If there is no flight search tool, say so and don't guess prices.
-4. To tell if a price is cheap, compare it to the same trip on 2 or 3 nearby weekends. Holiday weekends are not a fair comparison. If you didn't compare, don't call it cheap.
-5. Recommend one trip and one backup, with a drive or bus option if one is close in quality. For each give: snow and open terrain, total fare with airline and times, how that fare compares, and what could go wrong. Forecast snow has not fallen yet. Say what is unknown. Don't book anything.`;
+2. Show me the ranking first: the best 5 with snow, open terrain, nearest airport and what could go wrong, and a drive or bus option if one is close in quality. Say which one or two you would fly to. Then stop and ask which I want flights for. Don't search flights yet, unless I asked for the full plan: then use your best 2 airports.
+3. When I pick, use a flight search tool to find round trips from ${from}, leaving in the evening before ${start} and returning in the evening of ${end}. Filter by time of departure in the search if the tool can, and ask for few results. If nothing fits, search once more without the filter. If there is no flight search tool, say so and don't guess prices.
+4. To tell if a price is cheap, do the same search for one other weekend, 1 to 3 weeks away, that is not a holiday. That is one search per airport and weekend. If you didn't compare, don't call it cheap.
+5. Recommend a trip: snow and open terrain, total fare with airline and times, how that fare compares, and what could go wrong. Forecast snow has not fallen yet. Say what is unknown. Don't book anything.`;
     return { messages: [{ role: 'user', content: { type: 'text', text } }] };
   }
 );

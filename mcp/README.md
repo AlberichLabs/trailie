@@ -42,14 +42,17 @@ Add a flight search server next to this one, and your assistant will use both. A
 
 - [fli] - runs on your computer, no account. It reads Google Flights unofficially, so it can break. Needs [uv].
 
-      claude mcp add flights -- uvx --from "flights[mcp]" fli-mcp
+      claude mcp add flights --env FLI_MCP_MAX_RESULTS=8 -- uvx --from "flights[mcp]" fli-mcp
 
 - Kiwi.com - add it from the connector directory on claude.ai. Nothing to install, no account. Your searches go to them.
 
 These are independent projects, not part of trailie.
 
-Then use the `plan_trip` prompt. It ranks resorts, looks up fares for the best ones, and compares each fare to nearby
-weekends to tell if it is cheap. In Claude Code, with optional departure airports and pass:
+`FLI_MCP_MAX_RESULTS` limits each search to the first 8 flights. Without it every flight is returned, which uses a lot of
+tokens.
+
+Then use the `plan_trip` prompt. It ranks resorts, and then looks up fares for the one you pick. It compares the fare to
+another weekend to tell if it is cheap. To get flights for the best 2 airports right away, ask for the full plan. In Claude Code, with optional departure airports and pass:
 
     /mcp__trailie__plan_trip JFK,LGA,EWR ikon-base
 

@@ -99,6 +99,9 @@ test('rank_resorts should not guess if the user declines or can not be asked', a
     const { results } = await rankWith(client, { pass: 'ikon' });
     assert.match(results[0].askUser, /Ikon Base Pass/);
     assert.deepEqual(results[0].notAvailableOnPass, []);
+    // offline: all have the same reason
+    assert.equal(results[0].noScore.length, 1);
+    assert.equal(results[0].noScore[0].resorts.length, results[0].checked);
   }
 });
 
